@@ -20,6 +20,8 @@ const captions: Record<Project["visual"], string> = {
   microservices: "SVC / API GATEWAY",
   cloud: "CLOUD / DEPLOYMENT PATH",
   network: "NET / OBSERVABILITY",
+  hr: "CLOUD / HR PLATFORM",
+  sdn: "SDN / MEC TOPOLOGY",
 }
 
 const descriptions: Record<Project["visual"], string> = {
@@ -29,6 +31,8 @@ const descriptions: Record<Project["visual"], string> = {
   microservices: "A client reaches independent services through an API gateway and service discovery.",
   cloud: "A repository moves through CI and a registry into a container runtime.",
   network: "A mesh of network nodes is observed through a monitoring panel.",
+  hr: "An HR application is packaged in Docker and deployed as Kubernetes workloads.",
+  sdn: "Cloud, MEC and user equipment are connected through an OpenFlow-controlled SDN topology.",
 }
 
 function Label({
@@ -595,6 +599,209 @@ function Network() {
   )
 }
 
+function Hr() {
+  const rows = [
+    { label: "APP", y: 58 },
+    { label: "API", y: 78 },
+    { label: "DB", y: 98 },
+  ]
+
+  return (
+    <g>
+      <rect x="14" y="42" width="66" height="80" fill={panel} stroke={line} />
+      <rect x="14" y="42" width="66" height="2" fill={gold} opacity="0.7" />
+      <Label x="47" y="56" anchor="middle" color={gold} size={5.6}>
+        DOCKER
+      </Label>
+      {rows.map((row) => (
+        <g key={row.label}>
+          <rect x="22" y={row.y} width="50" height="12" fill="#05070F" stroke={line} />
+          <rect x="24" y={row.y + 2} width="8" height="8" fill="#0F1E3D" stroke={line} />
+          <Label x="38" y={row.y + 8} color={dim} size={4.8}>
+            {row.label}
+          </Label>
+        </g>
+      ))}
+      <Label x="47" y="140" anchor="middle">
+        IMAGE
+      </Label>
+
+      <path d="M82 82 H100" stroke={signal} strokeWidth="1" />
+      <path d="M100 82 l-4 -2.6 v5.2 z" fill={signal} />
+      <Label x="91" y="76" anchor="middle" color={signal} size={4.8}>
+        PUSH
+      </Label>
+
+      <rect x="104" y="34" width="106" height="100" fill="#05070F" stroke={signal} />
+      <Label x="157" y="50" anchor="middle" color={signal} size={5.6}>
+        KUBERNETES
+      </Label>
+      <line x1="112" y1="56" x2="202" y2="56" stroke={line} />
+      {[0, 1, 2].map((index) => (
+        <g key={index}>
+          <rect x={112 + index * 31} y="66" width="27" height="27" fill={panel} stroke={line} />
+          <rect
+            x={116 + index * 31}
+            y="70"
+            width="19"
+            height="5"
+            fill={index === 0 ? "#0F1E3D" : panel}
+            stroke={line}
+          />
+          <circle cx={125 + index * 31} cy="85" r="2" fill={index === 0 ? signal : dim} />
+          <Label x={125 + index * 31} y="105" anchor="middle" size={4.4}>
+            {`POD 0${index + 1}`}
+          </Label>
+        </g>
+      ))}
+      <Label x="157" y="124" anchor="middle" color={dim} size={4.6}>
+        DEPLOYMENTS · SERVICES
+      </Label>
+      <Label x="157" y="140" anchor="middle">
+        ORCHESTRATION
+      </Label>
+
+      <path d="M212 82 H230" stroke={signal} strokeWidth="1" />
+      <path d="M230 82 l-4 -2.6 v5.2 z" fill={signal} />
+      <Label x="221" y="76" anchor="middle" color={signal} size={4.8}>
+        RUN
+      </Label>
+
+      <rect x="234" y="42" width="72" height="80" fill={panel} stroke={line} />
+      <rect x="234" y="42" width="72" height="2" fill={signal} opacity="0.7" />
+      <Label x="242" y="56" color={gold} size={5.2}>
+        HR APP
+      </Label>
+      {[68, 80, 92, 104].map((y, index) => (
+        <rect
+          key={y}
+          x="242"
+          y={y}
+          width={index === 3 ? 32 : 56}
+          height="3"
+          fill={dim}
+          opacity="0.4"
+        />
+      ))}
+      <rect x="242" y="112" width="26" height="6" fill="#05070F" stroke={line} />
+      <Label x="255" y="117" anchor="middle" color={signal} size={4.2}>
+        DATA
+      </Label>
+      <Label x="270" y="140" anchor="middle">
+        MANAGED SERVICE
+      </Label>
+
+      <Label x="14" y="160" color={gold} size={4.8}>
+        CLOUD-NATIVE DELIVERY
+      </Label>
+      <Label x="306" y="160" anchor="end" color={signal} size={4.8}>
+        ● RUNNING
+      </Label>
+    </g>
+  )
+}
+
+function Sdn() {
+  const nodes = [
+    { y: 44, label: "CLOUD" },
+    { y: 94, label: "MEC" },
+    { y: 144, label: "UE" },
+  ]
+
+  const links = [
+    { y1: 62, y2: 86 },
+    { y1: 112, y2: 138 },
+  ]
+
+  return (
+    <g>
+      <rect x="14" y="28" width="96" height="138" fill="#05070F" stroke={line} />
+      <Label x="22" y="40" color={gold} size={4.8}>
+        TOPOLOGY
+      </Label>
+      {nodes.map((node) => (
+        <g key={node.label}>
+          <rect
+            x="24"
+            y={node.y - 4}
+            width="76"
+            height="22"
+            fill={panel}
+            stroke={node.label === "MEC" ? signal : line}
+          />
+          <circle cx="34" cy={node.y + 7} r="2.5" fill={node.label === "MEC" ? signal : dim} />
+          <Label
+            x="44"
+            y={node.y + 10}
+            color={node.label === "MEC" ? signal : "#F8FAFC"}
+            size={5.2}
+          >
+            {node.label}
+          </Label>
+        </g>
+      ))}
+      {links.map((link) => (
+        <line
+          key={`${link.y1}-${link.y2}`}
+          x1="62"
+          y1={link.y1}
+          x2="62"
+          y2={link.y2}
+          stroke={line}
+          strokeWidth="1"
+        />
+      ))}
+      <Label x="62" y="174" anchor="middle">
+        MININET
+      </Label>
+
+      <path d="M112 96 H146" stroke={gold} strokeWidth="1" strokeDasharray="2 3" />
+      <path d="M146 96 l-4 -2.4 v4.8 z" fill={gold} />
+
+      <rect x="150" y="34" width="160" height="122" fill="#05070F" stroke={line} />
+      <rect x="150" y="34" width="160" height="2" fill={gold} opacity="0.7" />
+      <Label x="160" y="50" color={gold} size={5.2}>
+        SDN CONTROLLER / OS-KEN
+      </Label>
+      <circle cx="292" cy="47" r="2" fill={signal} />
+      <Label x="288" y="50" anchor="end" color={signal} size={4.4}>
+        LIVE
+      </Label>
+
+      <rect x="160" y="62" width="140" height="34" fill={panel} stroke={signal} />
+      <Label x="230" y="76" anchor="middle" color={signal} size={5.4}>
+        OPENFLOW
+      </Label>
+      <Label x="230" y="88" anchor="middle" size={4.6}>
+        CENTRALIZED TRAFFIC CONTROL
+      </Label>
+
+      {[
+        ["VIRTUALIZATION", 108, 118],
+        ["EDGE PLACEMENT", 128, 96],
+      ].map(([label, y, width]) => (
+        <g key={String(label)}>
+          <Label x="160" y={Number(y)} color={dim} size={4.6}>
+            {String(label)}
+          </Label>
+          <rect x="160" y={Number(y) + 5} width="140" height="5" fill="#0F1E3D" stroke={line} />
+          <rect
+            x="160"
+            y={Number(y) + 5}
+            width={Number(width)}
+            height="5"
+            fill={signal}
+            opacity="0.75"
+          />
+        </g>
+      ))}
+      <Label x="230" y="148" anchor="middle" color={gold} size={4.6}>
+        PROGRAMMABLE NETWORK
+      </Label>
+    </g>
+  )
+}
+
 const visuals: Record<Project["visual"], () => ReactElement> = {
   rag: Rag,
   mlops: Mlops,
@@ -602,6 +809,8 @@ const visuals: Record<Project["visual"], () => ReactElement> = {
   microservices: Microservices,
   cloud: Cloud,
   network: Network,
+  hr: Hr,
+  sdn: Sdn,
 }
 
 export default function ProjectVisual({ type, className }: ProjectVisualProps) {

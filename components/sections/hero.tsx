@@ -1,13 +1,8 @@
 "use client"
 
 import { motion, useReducedMotion, type Variants } from "framer-motion"
-import {
-  ArrowDown,
-  ArrowDownRight,
-  ArrowUpRight,
-  FileText,
-} from "lucide-react"
-import { mailtoLink, profile, stats } from "@/lib/data"
+import { ArrowDown, ArrowDownRight, FileText } from "lucide-react"
+import { profile, stats } from "@/lib/data"
 import PacketCanvas from "@/components/lab/packet-canvas"
 import Oscilloscope from "@/components/lab/oscilloscope"
 import IdBadge from "@/components/lab/id-badge"
@@ -29,13 +24,6 @@ const item: Variants = {
     transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
   },
 }
-
-const cvs = [
-  { label: "AI & RAG CV", href: profile.cv.ai },
-  { label: "Infrastructure CV", href: profile.cv.infrastructure },
-].filter(
-  (entry): entry is { label: string; href: string } => Boolean(entry.href),
-)
 
 export default function Hero() {
   const reduceMotion = useReducedMotion()
@@ -117,44 +105,25 @@ export default function Hero() {
               Browse projects
               <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
-            {cvs.length ? (
-              cvs.map((cv) => (
-                <a
-                  key={cv.label}
-                  href={cv.href}
-                  download
-                  className="btn btn-outline"
-                >
-                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                  {cv.label}
-                </a>
-              ))
-            ) : (
-              <a
-                href={mailtoLink(
-                  "CV request — Feres Boubakri",
-                  "Hi Feres,\n\nCould you send me your CV?\n",
-                )}
-                className="btn btn-outline"
-              >
-                <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                Request CV
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            )}
+            <a
+              href={profile.cv.href}
+              download="Feres-Boubakri-CV.pdf"
+              className="btn btn-outline"
+            >
+              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+              {profile.cv.label}
+            </a>
             <a href="#contact" className="btn btn-ghost px-0 sm:px-5">
               Contact
             </a>
           </motion.div>
 
-          {!cvs.length ? (
-            <motion.p
-              variants={item}
-              className="mt-3 font-mono text-[8px] uppercase tracking-[0.12em] text-dim"
-            >
-              AI &amp; RAG and Infrastructure CVs available on request.
-            </motion.p>
-          ) : null}
+          <motion.p
+            variants={item}
+            className="mt-3 font-mono text-[8px] uppercase tracking-[0.12em] text-dim"
+          >
+            One-page CV · PDF · Updated December 2026
+          </motion.p>
 
           <motion.dl
             variants={item}

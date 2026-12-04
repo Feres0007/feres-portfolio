@@ -57,7 +57,7 @@ export type Project = {
   impact: string[]
   stack: string[]
   links: { label: string; href?: string }[]
-  visual: "rag" | "mlops" | "eeg" | "microservices" | "cloud" | "network"
+  visual: "rag" | "mlops" | "eeg" | "microservices" | "cloud" | "network" | "hr" | "sdn"
   visible: boolean
 }
 
@@ -108,8 +108,8 @@ export const profile = {
   revision: "REV A",
   status: "BUILDING THE NEXT LAYER",
   cv: {
-    ai: "",
-    infrastructure: "",
+    label: "Download CV",
+    href: "/cv/feres-boubakri-cv.pdf",
   },
   socials: {
     github: "",
@@ -119,7 +119,7 @@ export const profile = {
 
 export const stats: Stat[] = [
   { value: "02", label: "Internships", note: "DGRE · Tunisie Telecom" },
-  { value: "06", label: "Projects", note: "AI · MLOps · Cloud · Networks" },
+  { value: "08", label: "Projects", note: "AI · MLOps · Cloud · Networks" },
   { value: ">90%", label: "Routing accuracy", note: "30-question validation" },
   { value: "20.3", label: "RUL RMSE", note: "NASA C-MAPSS" },
 ]
@@ -175,7 +175,14 @@ export const skillBanks: SkillBank[] = [
     code: "C",
     title: "MLOps & Deployment",
     subtitle: "From notebook to running service",
-    pins: ["Docker", "Kubernetes", "FastAPI", "Streamlit"],
+    pins: [
+      "Docker",
+      "Kubernetes",
+      "FastAPI",
+      "Streamlit",
+      "Cloud Native",
+      "Container Orchestration",
+    ],
   },
   {
     code: "D",
@@ -207,6 +214,12 @@ export const skillBanks: SkillBank[] = [
     title: "DevOps & Tools",
     subtitle: "Version control and delivery workflow",
     pins: ["Git", "GitHub", "CI/CD"],
+  },
+  {
+    code: "H",
+    title: "SDN & Edge",
+    subtitle: "Programmable networks and edge computing",
+    pins: ["OpenFlow", "Mininet", "OS-Ken", "MEC", "Network Virtualization"],
   },
 ]
 
@@ -402,6 +415,75 @@ export const projects: Project[] = [
     stack: ["Network monitoring", "Performance indicators", "Alerting", "Linux"],
     links: [{ label: "Lab notes on request" }],
     visual: "network",
+    visible: true,
+  },
+  {
+    id: "cloud-native-hr",
+    index: "U7",
+    title: "Cloud Native HR Management Platform",
+    category: "Cloud Native / DevOps",
+    filter: ["cloud", "software"],
+    period: "Academic project",
+    context: "Cloud Native track",
+    summary:
+      "An HR management platform containerized with Docker and deployed on Kubernetes for a reproducible cloud-native workflow.",
+    problem:
+      "An HR platform combines business logic, data and a web interface. Running it consistently across environments is the real engineering challenge.",
+    approach: [
+      "Designed and developed the HR platform.",
+      "Containerized the application and its dependencies with Docker.",
+      "Deployed and managed the workload on Kubernetes.",
+      "Applied cloud-native and container-orchestration concepts for reproducibility.",
+    ],
+    impact: [
+      "End-to-end container-to-cluster deployment.",
+      "Reproducible application environment.",
+      "Hands-on Kubernetes workload management.",
+    ],
+    stack: [
+      "Docker",
+      "Kubernetes",
+      "Cloud Native",
+      "Containerization",
+      "Container Orchestration",
+    ],
+    links: [{ label: "Case study on request" }],
+    visual: "hr",
+    visible: true,
+  },
+  {
+    id: "sdn-mec",
+    index: "U8",
+    title: "SDN & Multi-access Edge Computing",
+    category: "Networks / Edge",
+    filter: ["networks", "cloud"],
+    period: "Lab",
+    context: "Programmable networking",
+    summary:
+      "A Mininet-simulated Cloud/MEC/User Equipment topology with centralized SDN control through OS-Ken and OpenFlow.",
+    problem:
+      "Edge workloads need programmable traffic control and a topology that reflects cloud, edge and user tiers. The lab makes those concepts observable and reproducible.",
+    approach: [
+      "Built a Cloud/MEC/User Equipment topology in Mininet.",
+      "Used OS-Ken as the SDN controller.",
+      "Programmed traffic forwarding with OpenFlow.",
+      "Applied network virtualization across the topology.",
+    ],
+    impact: [
+      "Working SDN/MEC simulation.",
+      "Centralized traffic control with OpenFlow.",
+      "Reproducible topology for edge experiments.",
+    ],
+    stack: [
+      "Mininet",
+      "OS-Ken",
+      "OpenFlow",
+      "SDN",
+      "MEC",
+      "Network Virtualization",
+    ],
+    links: [{ label: "Lab notes on request" }],
+    visual: "sdn",
     visible: true,
   },
 ]

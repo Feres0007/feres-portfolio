@@ -13,7 +13,10 @@ const knowsAbout = [
   "Deep learning",
   "MLOps",
   "Cloud infrastructure",
+  "Cloud-native applications",
   "Telecommunications networks",
+  "Software-defined networking",
+  "Edge computing",
   "Network security",
 ]
 

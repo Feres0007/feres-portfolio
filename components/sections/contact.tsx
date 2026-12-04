@@ -4,6 +4,7 @@ import { useState, type FormEvent, type ReactNode } from "react"
 import {
   ArrowUpRight,
   Check,
+  FileText,
   Mail,
   MapPin,
   Phone,
@@ -154,6 +155,17 @@ export default function Contact() {
                     <i className="led" aria-hidden="true" />
                     {profile.availability}
                   </p>
+                </InfoItem>
+
+                <InfoItem icon={<FileText className="h-3.5 w-3.5" />} label="CV">
+                  <a
+                    href={profile.cv.href}
+                    download="Feres-Boubakri-CV.pdf"
+                    className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-silk transition-colors hover:text-signal-strong"
+                  >
+                    Download PDF
+                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                  </a>
                 </InfoItem>
               </div>
 

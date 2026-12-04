@@ -43,7 +43,7 @@ export default function Projects() {
               <span className="outline-text">builds.</span>
             </>
           }
-          description="Retrieval, predictive maintenance, biomedical signals, distributed architecture, automated cloud deployment and network observability. Open a datasheet for the problem, approach and measured outcome."
+          description="Retrieval, predictive maintenance, biomedical signals, distributed architecture, cloud-native deployment, SDN/MEC and network observability. Open a datasheet for the problem, approach and measured outcome."
           aside={
             <div className="border-l border-line pl-4 font-mono">
               <p className="text-3xl leading-none tracking-[-0.04em] text-silk">

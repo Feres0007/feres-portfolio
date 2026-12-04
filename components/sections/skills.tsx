@@ -19,7 +19,7 @@ export default function Skills() {
               <span className="outline-text">connects.</span>
             </>
           }
-          description="Seven banks covering languages, AI systems, deployment tooling, cloud infrastructure and network foundations used across internships and projects."
+          description="Eight banks covering languages, AI systems, deployment tooling, cloud infrastructure, SDN/edge and network foundations used across internships and projects."
           aside={
             <div className="border-l border-line pl-4 font-mono">
               <p className="text-3xl leading-none tracking-[-0.04em] text-silk">
